@@ -1,6 +1,6 @@
 {
   "name": "nomos",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Normes de code communes à tous les projets d'Elouan : ESLint, tailles de fichiers, copier-coller, CI réutilisable",
   "type": "module",
   "license": "MIT",
@@ -24,7 +24,7 @@
     "test": "node --test"
   },
   "nomos": {
-    "dossiers": [
+    "dirs": [
       "bin"
     ]
   }

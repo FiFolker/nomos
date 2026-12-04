@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
-import { EXTENSIONS, lireConfig } from './config.mjs'
+import { EXTENSIONS, readConfig } from './config.mjs'
 
 /*
   Le copier-coller, par jscpd : pas plus de 1 % de lignes dupliquées dans le code du projet (Himeros était à 0,45 % le
@@ -9,18 +9,17 @@ import { EXTENSIONS, lireConfig } from './config.mjs'
   de la logique écrite deux fois.
 */
 
-export const SEUIL = 1
+export const THRESHOLD = 1
 
 export function duplication() {
-  const { dossiers, ignorer } = lireConfig()
-  if (!dossiers.length) {
+  const { dirs, ignore } = readConfig()
+  if (!dirs.length) {
     console.log('Copier-coller : aucun dossier de code à lire.')
     return 0
   }
-  const paquet = createRequire(import.meta.url).resolve('jscpd/package.json')
-  const jscpd = join(dirname(paquet), 'run-jscpd.js')
-  const ignores = ['**/node_modules/**', '**/*.test.*', '**/*.spec.*', ...ignorer].join(',')
-  const args = [jscpd, '--threshold', String(SEUIL), '--min-lines', '6', '--min-tokens', '60',
-    '--pattern', `**/*.{${EXTENSIONS.join(',')}}`, '--ignore', ignores, '--reporters', 'console', ...dossiers]
+  const jscpd = join(dirname(createRequire(import.meta.url).resolve('jscpd/package.json')), 'run-jscpd.js')
+  const ignored = ['**/node_modules/**', '**/*.test.*', '**/*.spec.*', ...ignore].join(',')
+  const args = [jscpd, '--threshold', String(THRESHOLD), '--min-lines', '6', '--min-tokens', '60',
+    '--pattern', `**/*.{${EXTENSIONS.join(',')}}`, '--ignore', ignored, '--reporters', 'console', ...dirs]
   return spawnSync(process.execPath, args, { stdio: 'inherit' }).status ?? 1
 }

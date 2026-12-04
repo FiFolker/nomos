@@ -2,9 +2,9 @@
 #
 #   jobs:
 #     verifier:
-#       uses: FiFolker/nomos/.github/workflows/verifier.yml@v1
+#       uses: FiFolker/nomos/.github/workflows/check.yml@v2
 #
-# Elle installe le projet (npm ou pnpm selon le fichier de verrou) et lance `nomos verifier` : tailles, copier-coller,
+# Elle installe le projet (npm ou pnpm selon le fichier de verrou) et lance `nomos check` : tailles, copier-coller,
 # puis les scripts lint, typecheck et test du projet. Un projet qui a besoin de plus (construction, base de test,
 # parcours dans un navigateur) ajoute ses propres jobs à côté.
 name: Vérifier (Nomos)
@@ -35,4 +35,4 @@ jobs:
         run: pnpm install --frozen-lockfile
       - if: hashFiles('pnpm-lock.yaml') == ''
         run: npm ci
-      - run: npx nomos verifier
+      - run: npx nomos check

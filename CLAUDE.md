@@ -4,17 +4,18 @@ Normes de code communes à tous les projets d'Elouan (voir `README.md`). Dépôt
 
 ## Repères
 
-- `bin/nomos.mjs` : la commande, qui renvoie vers `tailles.mjs`, `duplication.mjs` et `verifier.mjs` ; `config.mjs` lit le champ `nomos` du `package.json` du projet.
-- `eslint.mjs` : les règles ESLint communes (`regles`, `reglesTypescript`, `scripts`).
-- `.github/workflows/verifier.yml` : la CI réutilisable (`workflow_call`).
+- `bin/nomos.mjs` : la commande, qui renvoie vers `sizes.mjs`, `duplication.mjs` et `check.mjs` ; `config.mjs` lit le champ `nomos` du `package.json` du projet.
+- `eslint.mjs` : les règles ESLint communes (`rules`, `typescriptRules`, `scripts`).
+- `.github/workflows/check.yml` : la CI réutilisable (`workflow_call`).
 
 ## Règles
 
-- Nomos s'applique à lui-même : `npm test`, puis `node bin/nomos.mjs verifier`.
+- Code en anglais, messages et commentaires en français.
+- Nomos s'applique à lui-même : `npm test`, puis `node bin/nomos.mjs check`.
 - Une règle n'entre ici que si elle vaut pour **tous** les projets, quel que soit le framework. Une règle propre à une stack (contrôles natifs interdits en Vue ou en JSX, tokens de couleur) reste dans le projet.
-- Versions : un tag `vX.Y.Z` par version, jamais déplacé ; le tag `v1` suit la dernière 1.x (pour la CI). Durcir une règle = version majeure suivante. Publier : monter `version` dans `package.json`, commit, `git tag vX.Y.Z`, `git tag -f v1`, `git push --tags --force` (seul `v1` bouge).
-- Deux niveaux, `socle` (par défaut) et `complet` (`bin/config.mjs`, `bin/verifier.mjs`) : une vérification qui coûte du temps de développement va au complet, jamais au socle.
-- Le hook global de Claude Code (`~/.claude/hooks/nomos.mjs`, hors dépôt) importe `bin/tailles.mjs` depuis ce dossier : ne pas le déplacer sans mettre le hook à jour.
+- Deux niveaux, `base` (par défaut) et `full` : une vérification qui coûte du temps de développement va au `full`, jamais au `base`.
+- Versions : un tag `vX.Y.Z` par version, jamais déplacé ; le tag `v2` suit la dernière 2.x (pour la CI). Durcir une règle ou renommer quelque chose = version majeure suivante. Publier : monter `version` dans `package.json`, commit, `git tag vX.Y.Z`, `git tag -f v2`, `git push origin vX.Y.Z` puis `git push -f origin v2` (seul `v2` bouge).
+- Le hook global de Claude Code (`~/.claude/hooks/nomos.mjs`, hors dépôt) importe `bin/sizes.mjs` depuis ce dossier : ne pas le déplacer ni renommer `countCodeLines` sans mettre le hook à jour.
 - Chaque règle dit pourquoi elle existe, avec la date et ce qui l'a fait naître.
 
 ## Suivi
