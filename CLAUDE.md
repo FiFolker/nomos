@@ -12,7 +12,9 @@ Normes de code communes à tous les projets d'Elouan (voir `README.md`). Dépôt
 
 - Nomos s'applique à lui-même : `npm test`, puis `node bin/nomos.mjs verifier`.
 - Une règle n'entre ici que si elle vaut pour **tous** les projets, quel que soit le framework. Une règle propre à une stack (contrôles natifs interdits en Vue ou en JSX, tokens de couleur) reste dans le projet.
-- Durcir une règle = un nouveau tag (`v2`…), jamais un changement sous un tag déjà publié : les projets suivent un tag, pas `main`.
+- Versions : un tag `vX.Y.Z` par version, jamais déplacé ; le tag `v1` suit la dernière 1.x (pour la CI). Durcir une règle = version majeure suivante. Publier : monter `version` dans `package.json`, commit, `git tag vX.Y.Z`, `git tag -f v1`, `git push --tags --force` (seul `v1` bouge).
+- Deux niveaux, `socle` (par défaut) et `complet` (`bin/config.mjs`, `bin/verifier.mjs`) : une vérification qui coûte du temps de développement va au complet, jamais au socle.
+- Le hook global de Claude Code (`~/.claude/hooks/nomos.mjs`, hors dépôt) importe `bin/tailles.mjs` depuis ce dossier : ne pas le déplacer sans mettre le hook à jour.
 - Chaque règle dit pourquoi elle existe, avec la date et ce qui l'a fait naître.
 
 ## Suivi
