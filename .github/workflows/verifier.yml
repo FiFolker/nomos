@@ -1,0 +1,38 @@
+# La CI commune : un projet l'appelle en quelques lignes au lieu de la recopier.
+#
+#   jobs:
+#     verifier:
+#       uses: FiFolker/nomos/.github/workflows/verifier.yml@v1
+#
+# Elle installe le projet (npm ou pnpm selon le fichier de verrou) et lance `nomos verifier` : tailles, copier-coller,
+# puis les scripts lint, typecheck et test du projet. Un projet qui a besoin de plus (construction, base de test,
+# parcours dans un navigateur) ajoute ses propres jobs à côté.
+name: Vérifier (Nomos)
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: '24'
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - if: hashFiles('pnpm-lock.yaml') != ''
+        uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: ${{ hashFiles('pnpm-lock.yaml') != '' && 'pnpm' || 'npm' }}
+      - if: hashFiles('pnpm-lock.yaml') != ''
+        run: pnpm install --frozen-lockfile
+      - if: hashFiles('pnpm-lock.yaml') == ''
+        run: npm ci
+      - run: npx nomos verifier

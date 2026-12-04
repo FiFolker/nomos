@@ -1,0 +1,31 @@
+{
+  "name": "nomos",
+  "version": "0.1.0",
+  "description": "Normes de code communes à tous les projets d'Elouan : ESLint, tailles de fichiers, copier-coller, CI réutilisable",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "nomos": "./bin/nomos.mjs"
+  },
+  "exports": {
+    "./eslint": "./eslint.mjs"
+  },
+  "files": [
+    "bin",
+    "eslint.mjs"
+  ],
+  "dependencies": {
+    "jscpd": "^5.4.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "nomos": {
+    "dossiers": [
+      "bin"
+    ]
+  }
+}
