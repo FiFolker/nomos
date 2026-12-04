@@ -28,7 +28,8 @@ export function readConfig() {
   return {
     pkg,
     level,
-    dirs: own.dirs ?? USUAL_DIRS.filter((d) => existsSync(d)),
+    // Un dossier déclaré mais pas encore créé (un projet qui démarre) ne fait pas échouer jscpd.
+    dirs: (own.dirs ?? USUAL_DIRS).filter((d) => existsSync(d)),
     ignore: own.ignore ?? [],
   }
 }
